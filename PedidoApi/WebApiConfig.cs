@@ -1,4 +1,5 @@
 using System.Web.Http;
+using Newtonsoft.Json.Serialization;
 
 namespace PedidoApi
 {
@@ -15,6 +16,7 @@ namespace PedidoApi
             );
 
             config.Formatters.Remove(config.Formatters.XmlFormatter);
+            config.Formatters.JsonFormatter.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
             SwaggerConfig.Register(config);
         }
     }
